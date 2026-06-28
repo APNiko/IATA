@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eata Flight – Premium Travel Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0D1F3C;
+      --gold:    #C9A84C;
+      --gold-lt: #E8D5A3;
+      --cream:   #F7F4EE;
+      --white:   #FFFFFF;
+      --text:    #1A1A2E;
+      --muted:   #5A6175;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      height: 72px;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--white); font-weight: 400; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      margin-top: 72px;
+      background: var(--navy);
+      min-height: 88vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 40%, rgba(201,168,76,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-content {
+      padding: 80px 64px 80px 80px;
+      position: relative; z-index: 1;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 32px; height: 1px; background: var(--gold);
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 28px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.72);
+      max-width: 420px;
+      margin-bottom: 48px;
+      line-height: 1.8;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 40px;
+      transition: background .2s, transform .15s;
+    }
+    .hero-cta:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+    .hero-visual {
+      position: relative;
+      height: 100%;
+      min-height: 540px;
+      overflow: hidden;
+    }
+    /* Decorative flight path SVG visual */
+    .hero-visual-inner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .globe-wrap {
+      position: relative;
+      width: 380px; height: 380px;
+    }
+    .globe-circle {
+      width: 380px; height: 380px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(201,168,76,0.25);
+      position: absolute; top: 0; left: 0;
+    }
+    .globe-inner {
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.15);
+      position: absolute;
+      top: 50px; left: 50px;
+    }
+    .globe-line {
+      position: absolute;
+      width: 380px; height: 1px;
+      background: rgba(201,168,76,0.18);
+      top: 50%; left: 0;
+    }
+    .globe-line-v {
+      position: absolute;
+      width: 1px; height: 380px;
+      background: rgba(201,168,76,0.18);
+      left: 50%; top: 0;
+    }
+    .plane-icon {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3.2rem;
+      filter: drop-shadow(0 0 18px rgba(201,168,76,0.5));
+    }
+    .stat-card {
+      position: absolute;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,168,76,0.3);
+      backdrop-filter: blur(8px);
+      padding: 16px 22px;
+      border-radius: 4px;
+    }
+    .stat-card.top-right { top: 40px; right: -10px; }
+    .stat-card.bottom-left { bottom: 60px; left: -20px; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.75rem; color: rgba(255,255,255,0.65);
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--gold);
+      padding: 18px 80px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 60px; flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--navy);
+    }
+    .trust-item svg { flex-shrink: 0; }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 80px; }
+
+    .section-eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold);
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .section-eyebrow::before {
+      content: ''; display: block;
+      width: 24px; height: 1px; background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 1.02rem;
+    }
+    .cert-badge {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--white);
+      border: 1.5px solid var(--gold);
+      padding: 14px 22px;
+      margin-top: 16px;
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--navy); letter-spacing: 0.04em;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--gold);
+    }
+    .about-stat-box {
+      background: var(--navy);
+      padding: 40px 32px;
+      text-align: center;
+    }
+    .about-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem; font-weight: 700;
+      color: var(--gold);
+      display: block; line-height: 1;
+      margin-bottom: 10px;
+    }
+    .about-stat-desc {
+      font-size: 0.82rem; color: rgba(255,255,255,0.7);
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--white); }
+    .services-inner { max-width: 1100px; margin: 0 auto; }
+    .services-header { margin-bottom: 60px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--gold-lt);
+    }
+    .service-card {
+      background: var(--white);
+      padding: 48px 36px;
+      transition: background .2s;
+    }
+    .service-card:hover { background: var(--cream); }
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .service-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.75; }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: var(--navy); }
+    .how-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .how .section-eyebrow { justify-content: center; }
+    .how .section-eyebrow::before { display: none; }
+    .how .section-title { color: var(--white); }
+    .steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 64px;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute; top: 36px; left: 15%; right: 15%;
+      height: 1px; background: rgba(201,168,76,0.3);
+    }
+    .step { padding: 0 16px; text-align: center; }
+    .step-num {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.12);
+      border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--gold);
+      position: relative; z-index: 1;
+    }
+    .step h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; color: var(--white);
+      margin-bottom: 10px;
+    }
+    .step p { font-size: 0.85rem; color: rgba(255,255,255,0.55); }
+
+    /* ── CTA STRIP ── */
+    .cta-strip {
+      background: var(--gold);
+      padding: 72px 80px;
+      display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap;
+      gap: 32px;
+    }
+    .cta-strip h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 600;
+      color: var(--navy);
+      max-width: 540px;
+      line-height: 1.25;
+    }
+    .cta-strip-btn {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.9rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 18px 44px;
+      transition: background .2s;
+      white-space: nowrap;
+    }
+    .cta-strip-btn:hover { background: #1a3560; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060E1C;
+      padding: 60px 80px 40px;
+      color: rgba(255,255,255,0.5);
+    }
+    .footer-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 32px;
+    }
+    .footer-brand .nav-logo { font-size: 1.8rem; }
+    .footer-brand p {
+      margin-top: 14px; font-size: 0.88rem;
+      max-width: 280px; line-height: 1.7;
+    }
+    .footer-links h4 {
+      color: var(--white); font-size: 0.8rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-links ul { list-style: none; }
+    .footer-links ul li { margin-bottom: 10px; }
+    .footer-links ul a {
+      color: rgba(255,255,255,0.5); text-decoration: none;
+      font-size: 0.9rem; transition: color .2s;
+    }
+    .footer-links ul a:hover { color: var(--gold); }
+    .footer-bottom {
+      font-size: 0.8rem; text-align: center;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { gap: 20px; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-content { padding: 60px 32px; }
+      .hero-visual { display: none; }
+      .trust-bar { padding: 18px 24px; gap: 24px; }
+      section { padding: 64px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .steps::before { display: none; }
+      .cta-strip { padding: 48px 24px; }
+      footer { padding: 48px 24px 32px; }
+      .footer-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Eata <span>Flight</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premium Travel Consulting</div>
+    <h1>Your world,<br/><em>planned to perfection.</em></h1>
+    <p class="hero-sub">
+      Eata Flight has been arranging seamless travel experiences for discerning clients for over three decades — from first-class itineraries to complex worldwide routes.
+    </p>
+    <a href="contact.html" class="hero-cta">Book a Consultation</a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-inner">
+      <div class="globe-wrap">
+        <div class="globe-circle"></div>
+        <div class="globe-inner"></div>
+        <div class="globe-line"></div>
+        <div class="globe-line-v"></div>
+        <div class="plane-icon">✈</div>
+        <div class="stat-card top-right">
+          <span class="stat-num">30+</span>
+          <span class="stat-label">Years of Service</span>
+        </div>
+        <div class="stat-card bottom-left">
+          <span class="stat-num">IATA</span>
+          <span class="stat-label">Certified Agent</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D1F3C" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    IATA Certified Agent
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D1F3C" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    30+ Years Experience
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D1F3C" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    Worldwide Itineraries
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D1F3C" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+    Refunds &amp; Fare Changes
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-eyebrow">About Eata Flight</div>
+      <h2 class="section-title">Three decades of trusted travel expertise</h2>
+      <p>
+        Eata Flight is a boutique travel consultancy built on personal service, attention to detail, and a deep passion for connecting people with the world. We work with premium clients who expect more than a ticket — they expect an experience.
+      </p>
+      <p>
+        With over 30 years in the airline ticketing industry, Eata has the knowledge to navigate complex international routes, find the best available fares, and handle every detail so you don't have to.
+      </p>
+      <div class="cert-badge">
+        ✈ &nbsp; IATA Certified &nbsp;·&nbsp; Professional Travel Agent
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="about-stat-box">
+        <span class="about-stat-num">30+</span>
+        <span class="about-stat-desc">Years in Ticketing</span>
+      </div>
+      <div class="about-stat-box">
+        <span class="about-stat-num">IATA</span>
+        <span class="about-stat-desc">Certified</span>
+      </div>
+      <div class="about-stat-box">
+        <span class="about-stat-num">✈</span>
+        <span class="about-stat-desc">Worldwide Routes</span>
+      </div>
+      <div class="about-stat-box">
+        <span class="about-stat-num">⭐</span>
+        <span class="about-stat-desc">Premium Service</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="services-inner">
+    <div class="services-header">
+      <div class="section-eyebrow">What We Do</div>
+      <h2 class="section-title">Full-service travel, handled for you</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">🗺️</span>
+        <h3>Worldwide Itinerary Planning</h3>
+        <p>Whether it's a single city break or a complex multi-continent journey, we plan every leg with care — flights, connections, timings and more.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🎫</span>
+        <h3>Airline Ticketing</h3>
+        <p>We search across all major airlines to find the best available fares and seat options, handling your booking from start to finish.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">💰</span>
+        <h3>Price &amp; Fare Monitoring</h3>
+        <p>We keep an eye on fare changes after booking and advise you whenever a better option or upgrade opportunity arises.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🔄</span>
+        <h3>Refunds &amp; Changes</h3>
+        <p>Life changes. We handle all rebooking, cancellations and refund claims on your behalf, saving you the hassle of airline call centres.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">💎</span>
+        <h3>Premium Client Service</h3>
+        <p>Our premium clients receive dedicated, personal attention — direct access, priority handling and travel advice tailored to your lifestyle.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📞</span>
+        <h3>Personal Consultation</h3>
+        <p>Reach out via email or the contact form and we'll respond promptly with tailored options and honest advice — no bots, just expertise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="how-inner">
+    <div class="section-eyebrow">The Process</div>
+    <h2 class="section-title">How we work with you</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>You Reach Out</h4>
+        <p>Send us your travel dates, destinations and preferences via email or our contact form.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>We Plan</h4>
+        <p>We search and build a tailored itinerary with the best fares available to you.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>You Approve</h4>
+        <p>Review your options. We answer questions and adjust until everything is exactly right.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>We Handle the Rest</h4>
+        <p>Booking confirmed. We monitor fares and stay available for any changes you need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <h2>Ready to plan your next journey with a trusted expert?</h2>
+  <a href="contact.html" class="cta-strip-btn">Get in Touch</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">Eata <span>Flight</span></a>
+      <p>Premium travel consulting. Worldwide itineraries. Personal service from an IATA-certified expert with 30+ years of experience.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="contact.html">Itinerary Planning</a></li>
+        <li><a href="contact.html">Airline Ticketing</a></li>
+        <li><a href="contact.html">Refunds &amp; Changes</a></li>
+        <li><a href="contact.html">Premium Consulting</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Eata Flight. All rights reserved. &nbsp;·&nbsp; IATA Certified Travel Agent
+  </div>
+</footer>
+
+</body>
+</html>
